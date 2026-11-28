@@ -55,6 +55,13 @@ public sealed class StripTray : IDisposable
         };
 
         _tray.Clicked += (_, _) => SetShowing(!IsShowing?.Invoke() ?? true);
+
+        // Registered with the application, not just created. Up to Avalonia 12.1 a TrayIcon
+        // built in code put itself in the notification area on IsVisible alone; from 12.2 one
+        // the application does not know about never gets a real icon behind it — no error, the
+        // app runs, and the tray is simply empty, which for a click-through toy means nothing
+        // can turn it off.
+        TrayIcon.SetIcons(Avalonia.Application.Current!, [_tray]);
     }
 
     /// <summary>Whether the strip is on screen.</summary>
