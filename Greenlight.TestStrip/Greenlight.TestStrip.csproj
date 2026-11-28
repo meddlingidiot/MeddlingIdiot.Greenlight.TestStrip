@@ -36,7 +36,7 @@
 
   <!-- The SDK and the updater, the same way your own app would take them. -->
   <ItemGroup>
-    <PackageReference Include="MeddlingIdiot.Greenlight.Sdk" Version="1.2.2" />
+    <PackageReference Include="MeddlingIdiot.Greenlight.Sdk" Version="1.2.3" />
     <PackageReference Include="MeddlingIdiot.Velopack" Version="1.2.3" />
   </ItemGroup>
 
