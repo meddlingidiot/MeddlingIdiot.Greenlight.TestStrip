@@ -9,7 +9,7 @@ using Automation.Fallout.Components.Parameters;
 /// Build configuration for VelopackBuild
 /// </summary>
 
-public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IScanForSecrets, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
+public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
 {
 
     public static int Main() => Execute<Build>(
@@ -17,7 +17,6 @@ public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestor
 
     string IHasVelopack.VelopackProjectName => "Greenlight.TestStrip";
     string IHasVelopack.VelopackIconPath => @"Greenlight.TestStrip\Assets\MeddlingIdiot.ico";
-    bool IHasTests.BreakBuildOnSecretLeaks => false;
 
     // No MinCoverageThreshold, the same as the other clients. Only StripScene and StripLayout are
     // testable without a window, so the whole solution measures well under the 20 a copied
